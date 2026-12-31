@@ -15,6 +15,7 @@ const picker = document.querySelector('.picker');
 if (picker) {
   const viewer = viewers.get(picker.querySelector('canvas')), links = $$('a[data-model]', picker);
   const show = (link) => {
+    if (link.classList.contains('on')) return;
     links.forEach((l) => l.classList.toggle('on', l === link));
     viewer.swap(link.dataset.model);
   };
@@ -32,15 +33,72 @@ if (picker) {
   }
 }
 
+// ---------- build the drone ----------
+const PARTS = new Map(Object.entries({
+  arms: 'Arms. They hold the motors away from the body, so they need to be stiff and light.',
+  motors: 'Motors. Two turn one way and two turn the other, which keeps the drone from spinning.',
+  props: 'Propellers. They push air down to lift the drone.',
+  battery: 'Battery. It’s the heaviest part, so it sits in the middle.',
+  controller: 'Flight controller. It reads the sensors and adjusts each motor many times a second.',
+  camera: 'Camera. It faces forward so the pilot can see.',
+  top: 'Top plate. It protects the electronics and stiffens the frame.',
+}));
+const note = document.getElementById('build-note'), partButtons = $$('[data-part]'), reset = document.getElementById('build-reset');
+const intro = note?.textContent;
+function place(group, viewer) {
+  if (group) viewer.placed.has(group) ? viewer.placed.delete(group) : viewer.placed.add(group);
+  else viewer.placed.clear();
+  const done = viewer.placed.size === PARTS.size;
+  for (const b of partButtons) b.setAttribute('aria-pressed', viewer.placed.has(b.dataset.part));
+  const steer = matchMedia('(hover: hover)').matches ? 'Move your mouse to fly it.' : 'Tap where you want it to go.';
+  note.textContent = done ? (calm.matches ? 'That’s all seven. Nice work.' : `It flies! ${steer}`)
+    : group && viewer.placed.has(group) ? PARTS.get(group) : intro;
+  reset.hidden = !viewer.placed.size;
+  viewer.goal = [0, 0.12];
+  viewer.hover = null;
+  viewer.wake();
+  queue();
+}
+
+// ---------- menu: a soft highlight that slides to the link you point at ----------
+const menu = document.querySelector('.top nav');
+for (const a of $$('a', menu)) {
+  const slide = () => {
+    menu.style.setProperty('--x', `${a.offsetLeft}px`);
+    menu.style.setProperty('--w', `${a.offsetWidth}px`);
+  };
+  a.addEventListener('pointerenter', slide);
+  a.addEventListener('focus', slide);
+}
+
+// Mark the section being read.
+const spots = $$('main > [id]').map((s) => [s, menu.querySelector(`a[href="#${s.id}"]`)]).filter(([, a]) => a);
+function markSection() {
+  let now = spots[0];
+  for (const s of spots) if (s[0].getBoundingClientRect().top < innerHeight * 0.45) now = s;
+  for (const [, a] of spots) a === now[1] ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+}
+
 // ---------- scrolling ----------
 const layers = $$('.traces i'), speeds = [0.12, 0.3];
 const build = document.querySelector('.build'), drone = build && viewers.get(build.querySelector('canvas'));
 const path = document.querySelector('.path'), drift = $$('[data-drift]');
+if (drone) {
+  drone.onpart = (group) => place(group, drone);
+  for (const b of partButtons) {
+    b.addEventListener('click', () => place(b.dataset.part, drone));
+    b.addEventListener('pointerenter', () => { if (!drone.flying) drone.hover = b.dataset.part; });
+    b.addEventListener('pointerleave', () => { drone.hover = null; });
+  }
+  reset.addEventListener('click', () => { place(null, drone); partButtons[0].focus(); });
+  addEventListener('pointermove', (e) => { if (drone.flying && e.pointerType === 'mouse') drone.flyTo(e); }, { passive: true });
+}
 let mouse = 0, sway = 0, queued = false;
 
 function onScroll() {
   queued = false;
   const y = scrollY, vh = innerHeight;
+  if (spots.length) markSection();
   if (!calm.matches) {
     sway += (mouse - sway) * 0.08;
     layers.forEach((l, i) => { l.style.transform = `translate3d(${sway * (i + 1) * -14}px, ${-((y * speeds[i]) % 1200)}px, 0)`; });
@@ -52,12 +110,14 @@ function onScroll() {
   }
   if (drone) {
     const wide = innerWidth > 832;
-    drone.shift = wide ? [0.47, -0.06] : [0, 0.34];
+    drone.shift = wide ? [0.47, -0.06] : [0, 0.36];
+    drone.range = wide ? [-0.05, 0.75, -0.45, 0.6] : [-0.45, 0.45, 0.1, 0.55];
     drone.zoom = wide ? 0.98 : 0.92;
-    // 0 at the top, fully apart at the third panel, back together for the last one.
-    const p = clamp(y / (build.offsetHeight - vh)) * 3;
-    drone.explode(p < 2.1 ? clamp((p - 0.1) / 1.5) : clamp(1 - (p - 2.1) / 0.8));
-    drone.dirty = true;
+    // Whole at the top, fully apart by the third panel, then it's the visitor's turn.
+    const p = y / vh;
+    drone.explode(clamp((p - 0.1) / 1.5));
+    drone.building = p > 2.5;
+    drone.flying = drone.building && drone.placed.size === PARTS.size && !calm.matches;
   }
   if (path) {
     const r = path.getBoundingClientRect();

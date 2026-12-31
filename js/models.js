@@ -62,7 +62,7 @@ function gear(teeth, inner, outer) {
   return out;
 }
 
-const BODY = [0.16, 0.36, 0.31], DARK = [0.09, 0.2, 0.18], PALE = [0.62, 0.74, 0.69], COPPER = [0.9, 0.58, 0.36];
+const BODY = [0.3, 0.3, 0.32], DARK = [0.15, 0.15, 0.16], PALE = [0.74, 0.74, 0.76], COPPER = [0.9, 0.56, 0.34];
 const part = (mesh, color, away, extra) => ({ mesh, color, away, ...extra });
 
 // ---------- models ----------
@@ -70,22 +70,22 @@ const MODELS = {
   drone() {
     const parts = [
       part(prism(cut(1.0, 1.3, 0.22), -0.05, 0.02), BODY, [0, 0, 0]),
-      part(prism(rect(0.5, 1.0), -0.34, -0.09), DARK, [0, -0.85, 0]),
-      part(prism(rect(0.12, 1.02), -0.35, -0.08), COPPER, [0, -0.85, 0]),
-      part(prism(rect(0.62, 0.62), 0.12, 0.17), COPPER, [0, 0.55, 0]),
-      part(prism(rect(0.26, 0.26), 0.17, 0.22), DARK, [0, 0.55, 0]),
-      part(prism(cut(0.86, 1.14, 0.2), 0.3, 0.35), BODY, [0, 1.05, 0]),
-      part(prism(rect(0.24, 0.2, 0, 0.68), 0.05, 0.27), PALE, [0, 0.3, 0.9]),
+      part(prism(rect(0.5, 1.0), -0.34, -0.09), DARK, [0, -0.85, 0], { group: 'battery' }),
+      part(prism(rect(0.12, 1.02), -0.35, -0.08), COPPER, [0, -0.85, 0], { group: 'battery' }),
+      part(prism(rect(0.62, 0.62), 0.12, 0.17), COPPER, [0, 0.55, 0], { group: 'controller' }),
+      part(prism(rect(0.26, 0.26), 0.17, 0.22), DARK, [0, 0.55, 0], { group: 'controller' }),
+      part(prism(cut(0.86, 1.14, 0.2), 0.3, 0.35), BODY, [0, 1.05, 0], { group: 'top' }),
+      part(prism(rect(0.24, 0.2, 0, 0.68), 0.05, 0.27), PALE, [0, 0.3, 0.9], { group: 'camera' }),
     ];
     for (const [x, z] of [[-0.34, -0.45], [0.34, -0.45], [-0.34, 0.45], [0.34, 0.45]])
-      parts.push(part(prism(circle(0.045, x, z, 10), 0.02, 0.3), PALE, [0, 0.28, 0]));
+      parts.push(part(prism(circle(0.045, x, z, 10), 0.02, 0.3), PALE, [0, 0.28, 0], { group: 'top' }));
     [[1, 1], [-1, 1], [-1, -1], [1, -1]].forEach(([sx, sz], i) => {
       const x = sx * 1.12, z = sz * 1.12, a = Math.atan2(sz, sx), go = [sx * 0.42, 0, sz * 0.42];
-      parts.push(part(prism(rect(1.35, 0.17, sx * 0.7, sz * 0.7, a), -0.04, 0.06), BODY, go));
-      parts.push(part(prism(circle(0.17, x, z), 0.06, 0.26), PALE, [go[0], 0.3, go[2]]));
-      parts.push(part(prism(circle(0.05, x, z, 12), 0.26, 0.36), COPPER, [go[0], 0.62, go[2]]));
+      parts.push(part(prism(rect(1.35, 0.17, sx * 0.7, sz * 0.7, a), -0.04, 0.06), BODY, go, { group: 'arms' }));
+      parts.push(part(prism(circle(0.17, x, z), 0.06, 0.26), PALE, [go[0], 0.3, go[2]], { group: 'motors' }));
+      parts.push(part(prism(circle(0.05, x, z, 12), 0.26, 0.36), COPPER, [go[0], 0.62, go[2]], { group: 'props' }));
       parts.push(part(prism(rect(1.24, 0.11, x, z, i * 0.9 + 0.4), 0.31, 0.335), COPPER, [go[0], 0.75, go[2]],
-        { spin: i % 2 ? 1 : -1, at: [x, 0, z] }));
+        { spin: i % 2 ? 1 : -1, at: [x, 0, z], group: 'props' }));
     });
     return parts;
   },
@@ -181,6 +181,10 @@ class Viewer {
     this.open = 0; this.target = 0;
     this.push = 0;                       // leftover turning speed after a drag
     this.shift = [0, 0]; this.zoom = 1;
+    // Building: while `building` is on, the groups in `placed` snap into position.
+    this.building = false; this.placed = new Set(); this.hover = null;
+    // Flying: where the drone is, where it's going, and how far it may go [left, right, bottom, top].
+    this.flying = false; this.air = [0, 0]; this.goal = [0, 0]; this.lean = 0; this.size = 1; this.range = [-0.5, 0.5, -0.4, 0.4];
     this.time = 0; this.visible = false; this.dirty = true;
     const gl = this.gl = canvas.getContext('webgl', { antialias: true, alpha: true });
     if (!gl) { canvas.hidden = true; return; }
@@ -219,7 +223,7 @@ class Viewer {
       return b;
     };
     this.parts = MODELS[name]().map((p) => ({
-      ...p, count: p.mesh.pos.length / 3, lines: p.mesh.edges.length / 3,
+      ...p, open: this.open, count: p.mesh.pos.length / 3, lines: p.mesh.edges.length / 3,
       pos: buffer(p.mesh.pos), nor: buffer(p.mesh.nor), edges: buffer(p.mesh.edges),
     }));
     this.dirty = true; this.wake();
@@ -229,7 +233,7 @@ class Viewer {
   swap(name) {
     if (name === this.name || !this.gl) return;
     this.load(name);
-    if (!calm.matches) this.open = 1.3;
+    if (!calm.matches) this.parts.forEach((p) => { p.open = 1.3; });
     this.wake();
   }
 
@@ -251,6 +255,19 @@ class Viewer {
     });
     const end = () => { last = null; this.held = false; };
     c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    let down = [0, 0];
+    c.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+    c.addEventListener('click', (e) => {
+      if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; // that was a drag
+      if (this.building && !this.flying) { const hit = this.pick(e); if (hit) this.onpart?.(hit); }
+      else if (this.flying) this.flyTo(e);
+    });
+    c.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || last) return;
+      this.hover = this.building && !this.flying ? this.pick(e) : null;
+      c.classList.toggle('pointing', !!this.hover);
+    });
+    c.addEventListener('pointerleave', () => { this.hover = null; });
     c.addEventListener('keydown', (e) => {
       const step = { ArrowLeft: [-0.2, 0], ArrowRight: [0.2, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15] }[e.key];
       if (!step) return;
@@ -258,6 +275,34 @@ class Viewer {
       this.yaw += step[0]; this.pitch = Math.max(-0.5, Math.min(1.3, this.pitch + step[1]));
       this.dirty = true; this.wake();
     });
+  }
+
+  flyTo(e) {
+    const r = this.canvas.getBoundingClientRect(), [l, rt, b, t] = this.range;
+    this.goal = [
+      Math.max(l, Math.min(rt, ((e.clientX - r.left) / r.width) * 2 - 1)) - this.shift[0],
+      Math.max(b, Math.min(t, 1 - ((e.clientY - r.top) / r.height) * 2)) - this.shift[1],
+    ];
+    this.wake();
+  }
+
+  // Which loose group is under the pointer? Draws each part in its own flat colour and reads it back.
+  pick(e) {
+    const { gl, canvas: c } = this;
+    if (!gl || this.lost) return null;
+    this.draw(true);
+    const box = c.getBoundingClientRect(), k = c.width / box.width, size = Math.round(20 * k) | 1, half = size >> 1;
+    const x = Math.round((e.clientX - box.left) * k), y = c.height - Math.round((e.clientY - box.top) * k);
+    const px = new Uint8Array(size * size * 4);
+    gl.readPixels(x - half, y - half, size, size, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    this.draw();
+    let best = null, near = Infinity;
+    for (let i = 0; i < size * size; i++) {
+      const group = this.parts[Math.round(px[i * 4] / 8) - 1]?.group;
+      const d = Math.hypot((i % size) - half, Math.floor(i / size) - half);
+      if (group && !this.placed.has(group) && d < near) { near = d; best = group; }
+    }
+    return best;
   }
 
   wake() {
@@ -270,18 +315,29 @@ class Viewer {
     this.frame = 0;
     const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
-    const gap = this.target - this.open;
-    this.open = Math.abs(gap) < 0.001 || calm.matches ? this.target : this.open + gap * (1 - Math.exp(-6 * dt));
+    const ease = (from, to, speed) => (Math.abs(to - from) < 0.001 || calm.matches ? to : from + (to - from) * (1 - Math.exp(-speed * dt)));
+    this.size = ease(this.size, this.flying ? 0.55 : 1, 3);
+    let sum = 0;
+    for (const p of this.parts) {
+      p.open = ease(p.open, this.building && this.placed.has(p.group) ? 0 : this.target, 6);
+      sum += p.open;
+    }
+    this.open = sum / this.parts.length;
     if (!calm.matches) {
-      this.time += dt;
-      if (!this.held) { this.push *= Math.exp(-3 * dt); this.yaw += this.push + dt * 0.16; }
+      this.time += dt * (this.flying ? 4 : 1);
+      const turn = this.hover ? 0 : this.building ? 0.06 : 0.16;
+      if (!this.held) { this.push *= Math.exp(-3 * dt); this.yaw += this.push + dt * turn; }
+      // Flying: chase the goal and lean into the turn. Not flying: settle back home.
+      const to = this.flying ? this.goal : [0, 0], x = this.air[0];
+      this.air = [ease(x, to[0], 2.6), ease(this.air[1], to[1] + (this.flying ? Math.sin(now / 420) * 0.02 : 0), 2.6)];
+      this.lean = ease(this.lean, Math.max(-0.5, Math.min(0.5, ((x - this.air[0]) / (dt || 1)) * 0.45)), 7);
     }
     this.draw();
     this.dirty = false;
     if (this.visible && !this.lost && !calm.matches) this.frame = requestAnimationFrame((t) => this.tick(t));
   }
 
-  draw() {
+  draw(ids) {
     const { gl, u, canvas: c } = this;
     if (this.lost) return;
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
@@ -290,25 +346,33 @@ class Viewer {
     gl.viewport(0, 0, w, h);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     // Pull back a little as it opens, so the parts stay in frame.
-    const s = (3.9 * this.zoom * Math.min(w, h * 1.15)) / (1 + 0.38 * this.open);
+    const s = (3.9 * this.zoom * this.size * Math.min(w, h * 1.15)) / (1 + 0.38 * this.open);
     gl.uniform2f(u.uScale, s / w, s / h);
-    gl.uniform2f(u.uShift, this.shift[0], this.shift[1]);
-    gl.uniform1f(u.uOpen, this.open);
+    gl.uniform2f(u.uShift, this.shift[0] + this.air[0], this.shift[1] + this.air[1]);
     const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
-    gl.uniformMatrix3fv(u.uView, false, [cy, sp * sy, -cp * sy, 0, cp, sp, sy, -sp * cy, cp * cy]);
-    for (const p of this.parts) {
+    const cl = Math.cos(this.lean), sl = Math.sin(this.lean);
+    gl.uniformMatrix3fv(u.uView, false, [
+      cl * cy - sl * sp * sy, sl * cy + cl * sp * sy, -cp * sy,
+      -sl * cp, cl * cp, sp,
+      cl * sy + sl * sp * cy, sl * sy - cl * sp * cy, cp * cy,
+    ]);
+    this.parts.forEach((p, i) => {
       const a = (p.spin || 0) * this.time * 5, at = p.at || [0, 0, 0];
       gl.uniform2f(u.uSpin, Math.cos(a), Math.sin(a));
       gl.uniform3fv(u.uAt, at); gl.uniform3fv(u.uAway, p.away);
-      gl.uniform3fv(u.uColor, p.color); gl.uniform1f(u.uFlat, 0);
+      const lit = p.group && p.group === this.hover;
+      const color = ids ? [((i + 1) * 8) / 255, 0, 0] : lit ? p.color.map((v) => v * 0.6 + 0.4) : p.color;
+      gl.uniform1f(u.uOpen, p.open);
+      gl.uniform3fv(u.uColor, color); gl.uniform1f(u.uFlat, ids ? 1 : 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, p.pos); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
       gl.enableVertexAttribArray(1);
       gl.bindBuffer(gl.ARRAY_BUFFER, p.nor); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.TRIANGLES, 0, p.count);
+      if (ids) return;
       gl.disableVertexAttribArray(1); gl.vertexAttrib3f(1, 0, 1, 0);
-      gl.uniform3fv(u.uColor, p.color.map((v) => Math.min(1, v * 1.15 + 0.12))); gl.uniform1f(u.uFlat, 1);
+      gl.uniform3fv(u.uColor, color.map((v) => Math.min(1, v * 1.15 + 0.14))); gl.uniform1f(u.uFlat, 1);
       gl.bindBuffer(gl.ARRAY_BUFFER, p.edges); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.LINES, 0, p.lines);
-    }
+    });
   }
 }

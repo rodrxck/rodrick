@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rodrick T. West Jr. | Mechanical engineering portfolio</title>
   <meta name="description" content="Rodrick T. West Jr. is a mechanical engineering student at Prairie View A&amp;M University with a minor in computer science.">
-  <meta name="theme-color" content="#0b1f1a">
+  <meta name="theme-color" content="#0d0d0e">
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
@@ -19,25 +19,25 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Rodrick West Jr., home"></a>
+    <a class="logo" href="#home" aria-label="Rodrick West Jr., home"></a>
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="portfolio.html">Portfolio</a>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<section class="build">
-  <div class="build-stage"><canvas class="model" data-model="drone" data-fixed aria-hidden="true"></canvas></div>
+<section class="build" id="home">
+  <div class="build-stage"><canvas class="model" data-model="drone" aria-hidden="true"></canvas></div>
   <div class="build-steps">
     <div><div class="wrap">
       <h1>I turn CAD models into things you can hold.</h1>
       <p class="lead">I’m Rodrick T. West Jr., a mechanical engineering student at Prairie View A&amp;M with a computer science minor.</p>
-      <div class="actions"><a class="btn main" href="portfolio.html">See my projects</a><a class="btn" href="contact.html">Contact me</a></div>
+      <div class="actions"><a class="btn main" href="#portfolio">See my projects</a><a class="btn" href="contact.html">Contact me</a></div>
     </div></div>
     <div><div class="wrap"><div class="copy">
       <h2>It starts as a drawing.</h2>
@@ -49,35 +49,93 @@
       <p class="lead">Printed, soldered and assembled by hand. That’s where you learn what the drawing got wrong.</p>
       <ul class="tools"><li>3D printing</li><li>Prototyping</li><li>Soldering</li></ul>
     </div></div></div>
-    <div><div class="wrap"><div class="copy">
-      <h2>And the code backs it up.</h2>
-      <p class="lead">My minor means I can also write the program, run the numbers or automate the boring part.</p>
-      <ul class="tools"><li>Python</li><li>C++</li><li>MATLAB</li></ul>
+    <div class="play"><div class="wrap"><div class="copy">
+      <h2>Your turn. Build it.</h2>
+      <p class="lead" id="build-note" aria-live="polite">Click the loose parts to put the drone together. Then take it for a flight.</p>
+      <div class="parts">
+        <button data-part="arms" aria-pressed="false">Arms</button>
+        <button data-part="motors" aria-pressed="false">Motors</button>
+        <button data-part="props" aria-pressed="false">Propellers</button>
+        <button data-part="battery" aria-pressed="false">Battery</button>
+        <button data-part="controller" aria-pressed="false">Flight controller</button>
+        <button data-part="camera" aria-pressed="false">Camera</button>
+        <button data-part="top" aria-pressed="false">Top plate</button>
+      </div>
+      <button class="btn" id="build-reset" hidden>Take it apart</button>
     </div></div></div>
   </div>
 </section>
 
-<section class="section"><div class="wrap">
-  <h2 class="rise">Things I’ve worked on</h2>
-  <div class="rows rise">
-    <a href="project-drone.html"><strong>Arduino drone</strong><span>A lightweight frame designed, printed and assembled with the PVAMU Robotics Club</span></a>
-    <a href="project-nasa-hunch.html"><strong>NASA HUNCH NanoLab</strong><span>A crystal growth experiment designed for microgravity and presented to NASA engineers</span></a>
-    <a href="project-car-flipping.html"><strong>Car flipping</strong><span>Buying, fixing and reselling cars</span></a>
+<section class="section" id="about"><div class="wrap">
+  <div class="about-top">
+    <div>
+      <h2>I like knowing how things work, then making them.</h2>
+      <p class="lead">I’m a mechanical engineering student at Prairie View A&amp;M University, class of 2028, with a minor in computer science.</p>
+      <p class="muted">The two fit together better than people expect. Mechanical engineering taught me to think about weight, material and how a part actually gets made. Computer science taught me to break a problem down and automate what repeats.</p>
+    </div>
+    <figure class="photo rise"><img src="img/peace.webp" width="1000" height="1369" alt="Rodrick in a black shirt and glasses, giving a peace sign" loading="lazy"></figure>
+  </div>
+  <ol class="path" style="list-style:none">
+    <li><time>Fall 2022</time><div><h3>NASA HUNCH</h3><p>Designed a prototype NanoLab to grow crystals in microgravity, and presented it to NASA engineers.</p></div></li>
+    <li><time>Spring 2025 to now</time><div><h3>PVAMU Robotics Club</h3><p>Designing, printing and assembling an Arduino drone, and reworking the frame as I learn.</p></div></li>
+    <li><time>Summer 2025</time><div><h3>Accenture, analyst intern</h3><p>Studied trading workflows to find what could be automated, and helped research an AI roadmap.</p><figure class="photo"><img src="img/accenture.webp" width="1200" height="960" alt="Rodrick beside the lit Accenture sign at the office" loading="lazy"></figure></div></li>
+    <li><time>Summer 2025</time><div><h3>Microsoft, apprentice</h3><p>One month on Copilot, generative AI and AI agents, and how they help with everyday work.</p></div></li>
+    <li><time>2028</time><div><h3>Graduation</h3><p>Bachelor of Science in Mechanical Engineering, minor in Computer Science.</p></div></li>
+  </ol>
+  <div class="about-end">
+    <div class="rise"><h2>What I work with</h2>
+      <dl class="skills">
+        <dt>CAD</dt><dd>SolidWorks, Autodesk Inventor, AutoCAD, Fusion 360, Siemens NX</dd>
+        <dt>Hands-on</dt><dd>3D printing, prototyping, soldering, manufacturing</dd>
+        <dt>Programming</dt><dd>Python, C++, MATLAB, HTML</dd>
+      </dl>
+    </div>
+    <div class="rise"><h2 style="margin-bottom:2.5rem">Where I’m headed</h2><p class="todo"><b>Your goals go here</b> The industry or job you want, and what you want to learn next.</p></div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <div class="copy rise">
-    <h2>Engineering student, class of 2028</h2>
-    <p class="lead">In summer 2025 I interned at Accenture and completed a Microsoft apprenticeship in AI. During the school year I’m in the robotics club, working on a drone.</p>
-    <div class="actions"><a class="btn" href="about.html">More about me</a></div>
+<section class="section" id="services"><div class="wrap">
+  <h2 class="rise">What I can do for your team</h2>
+  <div class="offers">
+    <details name="offer" open>
+      <summary>Design parts in CAD</summary>
+      <div><p>I can take an idea or a sketch and turn it into a model that’s ready to print, review or revise.</p><p class="muted">On the drone, I changed the frame’s geometry and moved components to balance the weight. <a href="project-drone.html">See the drone</a></p></div>
+    </details>
+    <details name="offer">
+      <summary>Build and test prototypes</summary>
+      <div><p>I 3D print, solder and assemble, so you get something to hold and test early.</p><p class="muted">I printed the drone’s parts and put its mechanical systems together myself. <a href="project-drone.html">See how it’s built</a></p></div>
+    </details>
+    <details name="offer">
+      <summary>Automate repetitive work</summary>
+      <div><p>I look at how a task gets done now, find the manual steps and work out what software or AI could take over.</p><p class="muted">At Accenture I did this for trading workflows. At Microsoft I trained on Copilot and AI agents. <a href="#about">See my experience</a></p></div>
+    </details>
+    <details name="offer">
+      <summary>Explain technical work clearly</summary>
+      <div><p>I can turn a design or an analysis into slides and drawings that people outside the project understand.</p><p class="muted">I presented a NanoLab design to NASA engineers, then revised it from their feedback. <a href="project-nasa-hunch.html">See the NanoLab</a></p></div>
+    </details>
   </div>
-  <div class="cutout" data-drift><img src="img/rodrick.webp" width="900" height="1164" alt="Rodrick West Jr. in a light blue button-up shirt" loading="lazy"></div>
 </div></section>
 
-<section class="section closing"><div class="wrap rise">
-  <h2>Looking for an engineering intern who can also code?</h2>
-  <div class="actions"><a class="btn main" href="contact.html">Contact me</a></div>
+<section class="section" id="portfolio"><div class="wrap">
+  <h2>Pick a project</h2>
+  <div class="picker">
+    <ul>
+      <li><a href="project-drone.html" data-model="drone" class="on"><strong>Arduino drone</strong><span>Designed, printed and assembled with the robotics club</span></a></li>
+      <li><a href="project-nasa-hunch.html" data-model="nanolab"><strong>NASA HUNCH NanoLab</strong><span>A crystal growth experiment designed for microgravity</span></a></li>
+      <li><a href="project-car-flipping.html" data-model="car"><strong>Car flipping</strong><span>Buying, fixing and reselling cars</span></a></li>
+      <li><a href="project-cad.html" data-model="gears"><strong>CAD work</strong><span>Parts and assemblies from class and side projects</span></a></li>
+      <li><a href="project-chatbot.html" data-model="chat"><strong>PVAMU AI chatbot</strong><span>A campus chatbot, built as a two-person project</span></a></li>
+    </ul>
+    <div class="picker-stage"><canvas class="model" data-model="drone" role="img" aria-label="3D model for the selected project. Drag to turn it."></canvas></div>
+  </div>
+</div></section>
+
+<section class="section" id="contact"><div class="wrap reach rise">
+  <div>
+    <h2>Looking for an engineering intern who can also code?</h2>
+    <p class="lead"><a href="mailto:rodricktwest@gmail.com">rodricktwest@gmail.com</a></p>
+  </div>
+  <div class="actions"><a class="btn main" href="contact.html">Contact me</a><a class="btn" href="https://www.linkedin.com/in/rodrick-west-jr-ab399b291/">LinkedIn</a></div>
 </div></section>
 </main>
 
