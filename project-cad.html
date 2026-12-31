@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAD work | Rodrick T. West Jr.</title>
+  <meta name="description" content="Models I’ve made in class and on my own, across five CAD programs.">
+  <meta name="theme-color" content="#0b1f1a">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/models.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="traces" aria-hidden="true"><i></i><i></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Rodrick West Jr., home"></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html" aria-current="page">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section><div class="wrap project-top">
+  <div>
+    <a class="back" href="portfolio.html">All projects</a>
+    <h1>CAD work</h1>
+    <p class="lead">Models I’ve made in class and on my own, across five CAD programs.</p>
+    <dl class="facts"><dt>Programs</dt><dd>SolidWorks, Inventor, AutoCAD, Fusion 360, Siemens NX</dd><dt>Class</dt><dd>Mechanical Engineering Drawing and Design</dd></dl>
+  </div>
+  <div class="viewer">
+    <canvas class="model" id="model" data-model="gears" tabindex="0" role="img" aria-label="3D illustration. Drag it or use the arrow keys to turn it."></canvas>
+    <label>Take it apart <input type="range" min="0" max="100" value="0" data-explode="model"></label>
+    <p class="muted">Drag to turn. This is an illustration, not the real design files.</p>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <section class="story rise"><h2>What I did</h2><p class="todo"><b>Pick three to six models</b> For each one: what it is, the program you used and the hardest feature to model.</p></section>
+  <section class="story rise"><h2>What I learned</h2><p class="todo"><b>Which program you reach for, and why</b> A short comparison shows you really know them.</p></section>
+  <section class="gallery rise" aria-label="Photos">
+    <div class="todo"><b>Best assembly</b>rendered</div>
+    <div class="todo"><b>Technical drawing</b>with dimensions</div>
+    <div class="todo"><b>Single part</b>any program</div>
+  </section>
+  <p class="next" style="max-width:none"><span class="muted">Next project</span><a href="project-chatbot.html">PVAMU AI chatbot</a></p>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Rodrick T. West Jr.</p>
+    <p><a href="mailto:rodricktwest@gmail.com">Email</a><a href="https://www.linkedin.com/in/rodrick-west-jr-ab399b291/">LinkedIn</a><a href="https://github.com/rodrxck">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,121 +1,91 @@
-<!DOCTYPE HTML>
-<!--
-	Lens by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Rodrick T. West Jr | Mechanical Engineering & Computer Science Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload-0 is-preload-1 is-preload-2">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rodrick T. West Jr. | Mechanical engineering portfolio</title>
+  <meta name="description" content="Rodrick T. West Jr. is a mechanical engineering student at Prairie View A&amp;M University with a minor in computer science.">
+  <meta name="theme-color" content="#0b1f1a">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/models.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="traces" aria-hidden="true"><i></i><i></i></div>
 
-		<!-- Main -->
-			<div id="main">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Rodrick West Jr., home"></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
 
-				<!-- Header -->
-					<header id="header">
-						<h1>Rodrick T. West Jr</h1>
-						<p>Mechanical Engineering Student • Computer Science Minor • Innovator</p>
-						<p>Explore my projects in engineering, UI/UX, and entrepreneurship.</p>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/rodrick-west-jr-ab399b291/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://www.instagram.com/rodrxck" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-							<li><a href="mailto:rodricktwest@gmail.com" class="icon fa-envelope"><span class="label">Email</span></a></li>
-						</ul>
-					</header>
+<main id="main">
+<section class="build">
+  <div class="build-stage"><canvas class="model" data-model="drone" data-fixed aria-hidden="true"></canvas></div>
+  <div class="build-steps">
+    <div><div class="wrap">
+      <h1>I turn CAD models into things you can hold.</h1>
+      <p class="lead">I’m Rodrick T. West Jr., a mechanical engineering student at Prairie View A&amp;M with a computer science minor.</p>
+      <div class="actions"><a class="btn main" href="portfolio.html">See my projects</a><a class="btn" href="contact.html">Contact me</a></div>
+    </div></div>
+    <div><div class="wrap"><div class="copy">
+      <h2>It starts as a drawing.</h2>
+      <p class="lead">I model every part first, then change the shape and layout until the weight and strength make sense.</p>
+      <ul class="tools"><li>SolidWorks</li><li>Inventor</li><li>Fusion 360</li><li>AutoCAD</li><li>Siemens NX</li></ul>
+    </div></div></div>
+    <div><div class="wrap"><div class="copy">
+      <h2>Then it gets built.</h2>
+      <p class="lead">Printed, soldered and assembled by hand. That’s where you learn what the drawing got wrong.</p>
+      <ul class="tools"><li>3D printing</li><li>Prototyping</li><li>Soldering</li></ul>
+    </div></div></div>
+    <div><div class="wrap"><div class="copy">
+      <h2>And the code backs it up.</h2>
+      <p class="lead">My minor means I can also write the program, run the numbers or automate the boring part.</p>
+      <ul class="tools"><li>Python</li><li>C++</li><li>MATLAB</li></ul>
+    </div></div></div>
+  </div>
+</section>
 
-				<!-- Thumbnail -->
-					<section id="thumbnails">
-						<article>
-							<a class="thumbnail" href="images\fulls\01.jpg" data-position="left center"><img src="images\thumbs\01.jpg" alt="" /></a>
-							<h2>Test1</h2>
-							<p>One and done.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images\fulls\02.jpg"><img src="images\fulls\002.jpg" alt="" /></a>
-							<h2>Test2</h2>
-							<p>Two left to do</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/03.jpg" data-position="top center"><img src="images/thumbs/03.jpg" alt="" /></a>
-							<h2>Test3</h2>
-							<p>Three is the key.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/04.jpg"><img src="images/thumbs/04.jpg" alt="" /></a>
-							<h2>Test4</h2>
-							<p>Four and I'm in the door.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/05.jpg" data-position="top center"><img src="images/thumbs/05.jpg" alt="" /></a>
-							<h2>Test5</h2>
-							<p>In five we're going live.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/06.jpg"><img src="images/thumbs/06.jpg" alt="" /></a>
-							<h2>Test6</h2>
-							<p>Six let's take a pic.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/07.jpg"><img src="images/thumbs/07.jpg" alt="" /></a>
-							<h2>Test7</h2>
-							<p>Seven minutes in heaven.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/08.jpg"><img src="images/thumbs/08.jpg" alt="" /></a>
-							<h2>Test8</h2>
-							<p>Eight close the gate.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/09.jpg"><img src="images/thumbs/09.jpg" alt="" /></a>
-							<h2>Test9</h2>
-							<p>Nine from behind.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/10.jpg"><img src="images/thumbs/10.jpg" alt="" /></a>
-							<h2>Test10</h2>
-							<p>Ten for the win.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/11.jpg"><img src="images/thumbs/11.jpg" alt="" /></a>
-							<h2>Test11</h2>
-							<p>Eleven is better than seven.</p>
-						</article>
-						<article>
-							<a class="thumbnail" href="images/fulls/12.jpg"><img src="images/thumbs/12.jpg" alt="" /></a>
-							<h2>Test12</h2>
-							<p>Twelve goes to jail.</p>
-						</article>
-					</section>
+<section class="section"><div class="wrap">
+  <h2 class="rise">Things I’ve worked on</h2>
+  <div class="rows rise">
+    <a href="project-drone.html"><strong>Arduino drone</strong><span>A lightweight frame designed, printed and assembled with the PVAMU Robotics Club</span></a>
+    <a href="project-nasa-hunch.html"><strong>NASA HUNCH NanoLab</strong><span>A crystal growth experiment designed for microgravity and presented to NASA engineers</span></a>
+    <a href="project-car-flipping.html"><strong>Car flipping</strong><span>Buying, fixing and reselling cars</span></a>
+  </div>
+</div></section>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<ul class="copyright">
-							<li>&copy; 2025 Rodrick T. West Jr. All Rights Reserved.</li>
-							<li>
-								<a href="mailto:rodricktwest@gmail.com">Email Me </a> |
-								<a href="http://html5up.net">PlaceHolder</a> |
-								<a href=https://www.linkedin.com/in/rodrick-west-jr-ab399b291>LinkedIn</a>
-							</li>
-						</ul>
-					</footer>
+<section class="band"><div class="wrap">
+  <div class="copy rise">
+    <h2>Engineering student, class of 2028</h2>
+    <p class="lead">In summer 2025 I interned at Accenture and completed a Microsoft apprenticeship in AI. During the school year I’m in the robotics club, working on a drone.</p>
+    <div class="actions"><a class="btn" href="about.html">More about me</a></div>
+  </div>
+  <div class="cutout" data-drift><img src="img/rodrick.webp" width="900" height="1164" alt="Rodrick West Jr. in a light blue button-up shirt" loading="lazy"></div>
+</div></section>
 
-			</div>
+<section class="section closing"><div class="wrap rise">
+  <h2>Looking for an engineering intern who can also code?</h2>
+  <div class="actions"><a class="btn main" href="contact.html">Contact me</a></div>
+</div></section>
+</main>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
-
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Rodrick T. West Jr.</p>
+    <p><a href="mailto:rodricktwest@gmail.com">Email</a><a href="https://www.linkedin.com/in/rodrick-west-jr-ab399b291/">LinkedIn</a><a href="https://github.com/rodrxck">GitHub</a></p>
+  </div>
+</footer>
+</body>
 </html>
-
-
