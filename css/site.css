@@ -48,11 +48,13 @@ ul { padding: 0; list-style: none; }
 /* ---------- moving background ---------- */
 .traces { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .traces i { position: absolute; left: -60px; right: -60px; top: 0; height: calc(100% + 1200px); background-repeat: repeat; will-change: transform; }
-.traces i:nth-child(1) { background-image: url(../img/traces-far.svg); background-size: 1200px 1200px; opacity: 0.5; }
-.traces i:nth-child(2) { background-image: url(../img/traces-near.svg); background-size: 1200px 1200px; background-position: 300px 0; opacity: 0.7; }
+.traces > i:nth-of-type(1) { background-image: url(../img/traces-far.svg); background-size: 1200px 1200px; opacity: 0.5; }
+.traces > i:nth-of-type(2) { background-image: url(../img/traces-near.svg); background-size: 1200px 1200px; background-position: 300px 0; opacity: 0.7; }
 
 /* ---------- header ---------- */
-.top { position: sticky; top: 0; z-index: 10; background: linear-gradient(var(--board) 78%, transparent); }
+.top { position: sticky; top: 0; z-index: 10; }
+.top::before { content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(var(--board) 78%, transparent); transition: opacity 250ms; }
+.top.clear::before { opacity: 0; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0 2rem; flex-wrap: wrap; padding-block: 0.9rem 1.6rem; }
 .logo { display: block; width: 13.3rem; height: 2rem; background: linear-gradient(98deg, var(--text) 55.6%, var(--copper) 55.6%); -webkit-mask: url(../img/logo.png) center / contain no-repeat; mask: url(../img/logo.png) center / contain no-repeat; }
 .top nav { position: relative; display: flex; gap: clamp(0rem, 1vw, 0.75rem); margin-right: -0.8rem; }
@@ -71,30 +73,28 @@ ul { padding: 0; list-style: none; }
 .btn.main { background: var(--text); border-color: var(--text); color: #0d0d0e; }
 .btn.main:hover { background: #fff; border-color: #fff; }
 
-/* ---------- home: the drone that comes apart ---------- */
-.build { position: relative; margin-top: -6rem; }
-.build-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.build-stage canvas { width: 100%; height: 100%; }
-.build-steps { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
-.build-steps > div { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
-.build-steps > div:first-child { padding-top: 5rem; }
-.build-steps .wrap > * { pointer-events: auto; }
-.build-steps h1 { max-width: 9.5em; }
-.build-steps h1, .build-steps h2 { margin-bottom: 1.25rem; }
-.build-steps .copy { max-width: 33rem; }
-.tools { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; margin-top: 1.4rem; font-weight: 600; }
-.tools li { display: flex; align-items: center; gap: 0.55rem; }
-.tools li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 2px solid var(--copper); }
+/* ---------- the light: a warm pool that picks out the circuit lines and the dust ---------- */
+.glow, .beam { position: absolute; left: -24rem; top: -24rem; width: 48rem; height: 48rem; will-change: transform; }
+.glow { background: radial-gradient(closest-side, rgb(232 150 95 / 0.13), rgb(232 150 95 / 0.045) 45%, transparent); }
+.beam { overflow: hidden; -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 88%); mask: radial-gradient(closest-side, #000 10%, transparent 88%); }
+.traces .beam i { left: calc(24rem - 60px); right: auto; top: 24rem; width: calc(100vw + 120px); height: calc(100vh + 1200px); background: url(../img/traces-lit.svg) 300px 0 / 1200px 1200px; opacity: 0.6; }
+.dust { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 
-.build-steps > .play { display: block; min-height: 170vh; min-height: 170svh; padding: 0; }
-.play .wrap { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
-.play .lead { min-height: 4.7em; }
-.parts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.parts button { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--board-raised); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; transition: border-color 120ms, background-color 120ms; }
-.parts button:hover { border-color: var(--muted); background: #252528; }
-.parts button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--muted); transition: background-color 150ms, border-color 150ms; }
-.parts button[aria-pressed="true"]::before { background: var(--copper); border-color: var(--copper); }
-#build-reset { margin-top: 1rem; }
+/* ---------- home: hello ---------- */
+.hello { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; margin-top: -6rem; padding-bottom: clamp(3.5rem, 13vh, 8rem); overflow: hidden; }
+.hello canvas.model { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hello h1 { font-size: clamp(2.6rem, 10.4vw, 9.75rem); line-height: 1; letter-spacing: -0.04em; padding-bottom: 0.14em; color: transparent; background: radial-gradient(circle 24rem at var(--lx, 70%) var(--ly, 0), #fff3ea, #f3cdb3 35%, #d9d9dc 100%) #d9d9dc; -webkit-background-clip: text; background-clip: text; }
+.hello h1 span { display: block; white-space: nowrap; }
+.hello h1 span:first-child { font-size: 0.56em; font-weight: 400; letter-spacing: -0.03em; margin-bottom: 0.18em; }
+.hello .lead { margin-top: 0.9rem; }
+
+/* The opening: everything waits in the dark until the drone has gone by. */
+.hello .lead, .top .wrap { transition: opacity 900ms ease-out, transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.intro:not(.lights) .top .wrap { opacity: 0; transform: translateY(-10px); }
+.intro:not(.lights) .hello .lead { opacity: 0; transform: translateY(14px); }
+.intro .hello h1 { --edge: var(--sweep, -20rem); -webkit-mask: linear-gradient(90deg, #000 calc(var(--edge) - 9rem), transparent calc(var(--edge) + 3rem)); mask: linear-gradient(90deg, #000 calc(var(--edge) - 9rem), transparent calc(var(--edge) + 3rem)); }
+.traces > i { transition: opacity 1600ms ease-out; }
+.intro:not(.lights) .traces > i { opacity: 0.08 !important; }
 
 /* ---------- page openings ---------- */
 .opening { padding-block: clamp(3.5rem, 9vw, 7.5rem) clamp(2.5rem, 5vw, 4rem); }
@@ -106,6 +106,7 @@ ul { padding: 0; list-style: none; }
 .about-top p + p { margin-top: 1.1rem; }
 .photo { margin: 0; border-radius: 12px; overflow: hidden; background: var(--board-raised); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo img[data-depth] { height: 124%; margin-top: -12%; }
 .about-top .photo { width: min(100%, 17rem); aspect-ratio: 4 / 5; justify-self: end; }
 .path { position: relative; margin-top: 3rem; padding-left: 2.6rem; }
 .path::before, .path::after { content: ""; position: absolute; left: 7px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--line); }
@@ -142,9 +143,8 @@ ul { padding: 0; list-style: none; }
 
 /* ---------- 3D viewer ---------- */
 canvas.model { width: 100%; height: 100%; }
-canvas.model:not([data-fixed]) { cursor: grab; touch-action: pan-y; }
-canvas.model:not([data-fixed]):active { cursor: grabbing; }
-canvas.model.pointing { cursor: pointer; }
+canvas.model:not([data-fly]) { cursor: grab; touch-action: pan-y; }
+canvas.model:not([data-fly]):active { cursor: grabbing; }
 
 /* ---------- project pages ---------- */
 .project-top { display: grid; grid-template-columns: 1fr 1.25fr; gap: var(--gap); align-items: center; padding-block: 2rem 4rem; }
@@ -155,9 +155,7 @@ canvas.model.pointing { cursor: pointer; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
 .viewer canvas { height: min(62svh, 34rem); }
-.viewer label { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.2rem; max-width: 26rem; margin: 0.5rem auto 0; font-weight: 600; }
 .viewer p { margin: 0.6rem auto 0; text-align: center; font-size: 0.95rem; }
-input[type="range"] { width: 100%; height: 2.75rem; accent-color: var(--copper); cursor: pointer; }
 .story { display: grid; grid-template-columns: 1fr 1.7fr; gap: 1.2rem var(--gap); padding-block: 3.2rem; border-top: 1px solid var(--line); }
 .story li { position: relative; padding-left: 1.6rem; max-width: 62ch; }
 .story li + li { margin-top: 1rem; }
@@ -190,6 +188,7 @@ p.todo { max-width: none; text-align: left; place-content: start; }
 .foot a:first-child { margin-left: 0; }
 
 /* ---------- motion ---------- */
+.word { display: inline-block; opacity: calc(0.1 + 0.9 * var(--in, 1)); transform: translateY(calc((1 - var(--in, 1)) * 0.45em)); }
 .js .rise { opacity: 0; transform: translateY(22px); }
 .js .rise.in { opacity: 1; transform: none; transition: opacity 400ms ease-out, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 @view-transition { navigation: auto; }
@@ -201,17 +200,9 @@ p.todo { max-width: none; text-align: left; place-content: start; }
   .top .wrap { padding-block: 0.8rem 1rem; }
   .top nav { width: 100%; justify-content: space-between; margin-inline: -0.35rem; }
   .top nav a { padding: 0.65rem 0.35rem; font-size: 1rem; }
-  .top { background: linear-gradient(var(--board) 80%, transparent); }
-  .build { margin-top: -7.5rem; }
-  .build-steps > div { align-items: flex-end; padding-bottom: 2.2rem; }
-  .build-steps > div:not(.play) .wrap { position: relative; }
-  .build-steps > div:not(.play) .wrap::before { content: ""; position: absolute; z-index: -1; inset: -5rem calc(-1 * var(--gap)) -3rem; background: linear-gradient(transparent, var(--board) 6rem, var(--board) 80%, transparent); }
+  .hello { margin-top: -7.5rem; }
+  .hello h1 { font-size: clamp(2.3rem, 12.4vw, 6rem); }
   .about-top .photo { justify-self: start; }
-  .play .wrap { align-items: flex-end; padding-bottom: 1.5rem; }
-  .play .lead { min-height: 6.2em; }
-  .play h2 { margin-bottom: 0.7rem; }
-  .parts { gap: 0.45rem; }
-  .parts button { padding-inline: 0.75rem; font-size: 1rem; }
   .reach { grid-template-columns: 1fr; }
   .path li { grid-template-columns: 1fr; }
   .skills, .contacts li { grid-template-columns: 1fr; }
