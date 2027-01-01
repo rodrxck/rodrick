@@ -201,7 +201,7 @@ p.todo { max-width: none; text-align: left; place-content: start; }
   .top nav { width: 100%; justify-content: space-between; margin-inline: -0.35rem; }
   .top nav a { padding: 0.65rem 0.35rem; font-size: 1rem; }
   .hello { margin-top: -7.5rem; }
-  .hello h1 { font-size: clamp(2.3rem, 12.4vw, 6rem); }
+  .hello h1 { font-size: clamp(1.6rem, 11.4vw, 6rem); }
   .about-top .photo { justify-self: start; }
   .reach { grid-template-columns: 1fr; }
   .path li { grid-template-columns: 1fr; }
